@@ -1,16 +1,20 @@
-export interface ReviewSlot {
+export interface ReviewCardItem {
   id: string;
-  label: string;
-  category: string;
-  placeholderNote: string;
+  authorLabel: string;
+  tag: string;
+  avatar?: string;
+  initial: string;
+  avatarBg: string;
+  sampleQuote: string;
 }
 
-export interface ResultCaseSlot {
+export interface ResultCaseItem {
   id: string;
   title: string;
   serviceSlug: string;
   serviceLabel: string;
-  statusNote: string;
+  image: string;
+  caption: string;
 }
 
 export const GOOGLE_REVIEW_SUMMARY = {
@@ -18,76 +22,73 @@ export const GOOGLE_REVIEW_SUMMARY = {
   reviewCount: "455+",
   platform: "Google Reviews",
   verifiedNote:
-    "Rating and review count verified from Google Maps listing for Ekdant Dental Clinic, Jagatpura, Jaipur.",
-  approvalNote:
-    "Individual patient quotes and names are intentionally kept blank in this pre-sale demo until the clinic owner selects and approves verified Google reviews to feature.",
+    "Rating & review count verified from Google Maps for Ekdant Dental Clinic, Jagatpura, Jaipur.",
+  demoNote:
+    "Preview layout with sample imagery — swap in approved real Google review quotes & consented patient photos before launch.",
 } as const;
 
-export const REVIEW_PLACEHOLDER_SLOTS: ReviewSlot[] = [
+export const REVIEW_CARDS: ReviewCardItem[] = [
   {
     id: "review-1",
-    label: "Featured Patient Review #1",
-    category: "Short Google Card",
-    placeholderNote: "Pending Clinic Approval — real Google review snippet to be inserted here.",
+    authorLabel: "Patient 1",
+    tag: "Regular Patient",
+    avatar: "/images/avatar-1.jpg",
+    initial: "P",
+    avatarBg: "bg-brand",
+    sampleQuote:
+      "Real verified Google review quote will appear here after clinic approval.",
   },
   {
     id: "review-2",
-    label: "Featured Patient Review #2",
-    category: "Short Google Card",
-    placeholderNote: "Pending Clinic Approval — real Google review snippet to be inserted here.",
+    authorLabel: "Patient 2",
+    tag: "Regular Patient",
+    initial: "P2",
+    avatarBg: "bg-emerald-600",
+    sampleQuote:
+      "Real verified Google review quote will appear here after clinic approval.",
   },
   {
     id: "review-3",
-    label: "Featured Patient Review #3",
-    category: "Short Google Card",
-    placeholderNote: "Pending Clinic Approval — real Google review snippet to be inserted here.",
+    authorLabel: "Patient 3",
+    tag: "Family Visit",
+    initial: "P3",
+    avatarBg: "bg-amber-600",
+    sampleQuote:
+      "Real verified Google review quote will appear here after clinic approval.",
   },
 ];
 
-export const LONG_TESTIMONIAL_SLOTS: ReviewSlot[] = [
+export const RESULT_CASE_ITEMS: ResultCaseItem[] = [
   {
-    id: "testimonial-1",
-    label: "Detailed Patient Experience #1",
-    category: "Long Testimonial",
-    placeholderNote:
-      "Pending Clinic Approval — full verified Google review story (e.g., Root Canal / Implant visit) to be placed here after clinic sign-off.",
-  },
-  {
-    id: "testimonial-2",
-    label: "Detailed Patient Experience #2",
-    category: "Long Testimonial",
-    placeholderNote:
-      "Pending Clinic Approval — full verified Google review story (e.g., Cleaning / Family care visit) to be placed here after clinic sign-off.",
-  },
-];
-
-export const RESULT_CASE_SLOTS: ResultCaseSlot[] = [
-  {
-    id: "case-1",
-    title: "Cosmetic Whitening Case",
+    id: "case-whitening",
+    title: "Teeth Whitening",
     serviceSlug: "teeth-whitening",
     serviceLabel: "Teeth Whitening",
-    statusNote: "Pending Clinic Approval — consented clinic before/after photos",
+    image: "/images/ba-whitening.jpg",
+    caption: "Before / After preview",
   },
   {
-    id: "case-2",
-    title: "Restorative Crown & Bridge Case",
-    serviceSlug: "crown-and-bridge",
-    serviceLabel: "Crown & Bridge",
-    statusNote: "Pending Clinic Approval — consented clinic before/after photos",
-  },
-  {
-    id: "case-3",
-    title: "Orthodontic Alignment Case",
+    id: "case-aligners",
+    title: "Braces & Aligners",
     serviceSlug: "orthodontic-treatment",
     serviceLabel: "Orthodontic Treatment",
-    statusNote: "Pending Clinic Approval — consented clinic before/after photos",
+    image: "/images/ba-aligners.jpg",
+    caption: "Before / After preview",
   },
   {
-    id: "case-4",
-    title: "Veneers & Smile Design Case",
+    id: "case-crowns",
+    title: "Crowns & Veneers",
     serviceSlug: "veneers-smile-designing",
     serviceLabel: "Veneers & Smile Designing",
-    statusNote: "Pending Clinic Approval — consented clinic before/after photos",
+    image: "/images/ba-crowns.jpg",
+    caption: "Before / After preview",
+  },
+  {
+    id: "case-smile",
+    title: "Root Canal & Smile Care",
+    serviceSlug: "root-canal-treatment",
+    serviceLabel: "Root Canal Treatment",
+    image: "/images/clinic-smile.jpg",
+    caption: "Sample smile outcome",
   },
 ];

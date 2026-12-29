@@ -8,7 +8,14 @@ export interface TeamMember {
   role: string;
   sourceNote: string;
   bioPlaceholder: string;
+  photo: string;
   photoStatus: string;
+}
+
+export interface CarouselSlide {
+  src: string;
+  alt: string;
+  label: string;
 }
 
 export const CLINIC_INFO = {
@@ -33,6 +40,24 @@ export const CLINIC_INFO = {
   phoneDisplay: "+91 XXXXX XXXXX",
 } as const;
 
+export const CAROUSEL_SLIDES: CarouselSlide[] = [
+  {
+    src: "/images/clinic-reception.jpg",
+    alt: "Minimalist welcoming dental clinic reception preview",
+    label: "Calm Modern Clinic",
+  },
+  {
+    src: "/images/clinic-smile.jpg",
+    alt: "Healthy bright natural smile preview",
+    label: "Healthy Confident Smiles",
+  },
+  {
+    src: "/images/ekdant-storefront.jpg",
+    alt: "Ekdant Dental & Implant Clinic storefront in Jagatpura, Jaipur",
+    label: "Ekdant Clinic, Jagatpura",
+  },
+];
+
 export const TIME_SLOTS = [
   "Morning (9:00 AM – 11:30 AM)",
   "Late Morning (11:30 AM – 2:00 PM)",
@@ -50,27 +75,19 @@ export const DAY_OPTIONS = [
 export const CLINIC_STANDARDS = [
   {
     title: "Open All 7 Days",
-    description:
-      "Consistent morning (9 AM–2 PM) and evening (5 PM–9 PM) consultation slots so appointments fit around work and college hours.",
-    icon: "calendar",
+    description: "Morning (9–2) & Evening (5–9) slots daily.",
   },
   {
     title: "4.9★ Google Rated",
-    description:
-      "Trusted by Jagatpura families and students with 455+ Google reviews highlighting the clinic's patient-first approach.",
-    icon: "star",
+    description: "Trusted by 455+ patients in Jagatpura.",
   },
   {
-    title: "Comprehensive Care",
-    description:
-      "From routine scaling and root canals to implants, orthodontics, crowns, and smile designing under one roof.",
-    icon: "shield",
+    title: "All Care Under One Roof",
+    description: "Cleaning, RCT, implants, braces & smile care.",
   },
   {
-    title: "Easy WhatsApp Booking",
-    description:
-      "Request your preferred day and time slot in under a minute—no apps, accounts, or unnecessary personal details required.",
-    icon: "message",
+    title: "Instant WhatsApp Booking",
+    description: "Request your preferred slot in seconds.",
   },
 ] as const;
 
@@ -82,8 +99,9 @@ export const TEAM_MEMBERS: TeamMember[] = [
     role: "Dental Surgeon",
     sourceNote: "Verified from clinic storefront",
     bioPlaceholder:
-      "Doctor profile photo, registration number, years of experience, and detailed clinical bio — Pending Clinic Approval.",
-    photoStatus: "Pending Clinic Approval",
+      "Bio, registration details, and real clinic headshot will be updated after clinic approval.",
+    photo: "/images/doctor-1.jpg",
+    photoStatus: "Demo Portrait",
   },
   {
     id: "dr-deepak-singh",
@@ -92,8 +110,9 @@ export const TEAM_MEMBERS: TeamMember[] = [
     role: "Oral Radiologist & Implantologist",
     sourceNote: "Verified from clinic storefront",
     bioPlaceholder:
-      "Doctor profile photo, registration number, specialist focus, and consultation schedule — Pending Clinic Approval.",
-    photoStatus: "Pending Clinic Approval",
+      "Bio, specialist focus, and real clinic headshot will be updated after clinic approval.",
+    photo: "/images/doctor-2.jpg",
+    photoStatus: "Demo Portrait",
   },
 ];
 

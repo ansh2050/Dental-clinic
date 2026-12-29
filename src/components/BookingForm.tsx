@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState, type FormEvent } from "react";
-import { Check, Copy, Phone, ShieldCheck } from "lucide-react";
+import { Check, Copy, Phone } from "lucide-react";
 import {
   CLINIC_INFO,
   DAY_OPTIONS,
@@ -27,7 +27,7 @@ interface FormErrors {
 export default function BookingForm({
   defaultService,
   heading = "Book an Appointment",
-  subheading = "Send a quick WhatsApp request. No accounts, no address, and no medical history needed.",
+  subheading = "Quick WhatsApp booking — takes less than 30 seconds.",
 }: BookingFormProps) {
   const initialService =
     defaultService && SERVICES.some((s) => s.title === defaultService)
@@ -119,31 +119,24 @@ export default function BookingForm({
     <section
       id="book"
       aria-labelledby="booking-heading"
-      className="scroll-mb-28 rounded-3xl border border-slate-200 bg-white p-5 shadow-soft sm:p-8"
+      className="scroll-mb-24 rounded-3xl border border-slate-200 bg-white p-5 shadow-soft sm:p-6"
     >
-      <div className="mb-6">
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-light px-3 py-1 text-xs font-semibold text-brand">
-          <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
-          WhatsApp Appointment Request
-        </span>
+      <div className="mb-4">
         <h2
           id="booking-heading"
-          className="mt-3 text-2xl font-bold tracking-tight text-ink sm:text-[28px]"
+          className="text-2xl font-bold tracking-tight text-ink sm:text-[26px]"
         >
           {heading}
         </h2>
-        <p className="mt-1.5 text-[15px] leading-relaxed text-ink-muted">
-          {subheading}
-        </p>
+        <p className="mt-1 text-sm text-ink-muted">{subheading}</p>
       </div>
 
-      <form onSubmit={handleSubmit} noValidate className="space-y-4">
-        <div className="grid gap-4 sm:grid-cols-2">
-          {/* 1. Full Name */}
+      <form onSubmit={handleSubmit} noValidate className="space-y-3.5">
+        <div className="grid gap-3.5 sm:grid-cols-2">
           <div>
             <label
               htmlFor="booking-full-name"
-              className="mb-1.5 block text-sm font-medium text-ink"
+              className="mb-1 block text-xs font-semibold text-ink"
             >
               Full Name <span className="text-red-600">*</span>
             </label>
@@ -152,30 +145,29 @@ export default function BookingForm({
               name="fullName"
               type="text"
               autoComplete="name"
-              placeholder="e.g. Rahul Sharma"
+              placeholder="Your name"
               value={fullName}
               onChange={(e) => {
                 setFullName(e.target.value);
-                if (errors.fullName) setErrors((prev) => ({ ...prev, fullName: undefined }));
+                if (errors.fullName)
+                  setErrors((prev) => ({ ...prev, fullName: undefined }));
               }}
               aria-invalid={Boolean(errors.fullName)}
-              aria-describedby={errors.fullName ? "error-full-name" : undefined}
-              className={`min-h-[48px] w-full rounded-xl border bg-white px-3.5 text-base text-ink placeholder:text-slate-400 transition-colors focus:border-brand focus:outline-none sm:text-[15px] ${
+              className={`min-h-[46px] w-full rounded-xl border bg-white px-3.5 text-base text-ink placeholder:text-slate-400 transition-colors focus:border-brand focus:outline-none sm:text-[15px] ${
                 errors.fullName ? "border-red-500" : "border-slate-300"
               }`}
             />
             {errors.fullName && (
-              <p id="error-full-name" className="mt-1.5 text-xs font-medium text-red-600">
+              <p className="mt-1 text-xs font-medium text-red-600">
                 {errors.fullName}
               </p>
             )}
           </div>
 
-          {/* 2. Phone Number */}
           <div>
             <label
               htmlFor="booking-phone"
-              className="mb-1.5 block text-sm font-medium text-ink"
+              className="mb-1 block text-xs font-semibold text-ink"
             >
               Phone Number <span className="text-red-600">*</span>
             </label>
@@ -185,31 +177,30 @@ export default function BookingForm({
               type="tel"
               inputMode="tel"
               autoComplete="tel"
-              placeholder="10-digit mobile number"
+              placeholder="10-digit mobile"
               value={phone}
               onChange={(e) => {
                 setPhone(e.target.value);
-                if (errors.phone) setErrors((prev) => ({ ...prev, phone: undefined }));
+                if (errors.phone)
+                  setErrors((prev) => ({ ...prev, phone: undefined }));
               }}
               aria-invalid={Boolean(errors.phone)}
-              aria-describedby={errors.phone ? "error-phone" : undefined}
-              className={`min-h-[48px] w-full rounded-xl border bg-white px-3.5 text-base text-ink placeholder:text-slate-400 transition-colors focus:border-brand focus:outline-none sm:text-[15px] ${
+              className={`min-h-[46px] w-full rounded-xl border bg-white px-3.5 text-base text-ink placeholder:text-slate-400 transition-colors focus:border-brand focus:outline-none sm:text-[15px] ${
                 errors.phone ? "border-red-500" : "border-slate-300"
               }`}
             />
             {errors.phone && (
-              <p id="error-phone" className="mt-1.5 text-xs font-medium text-red-600">
+              <p className="mt-1 text-xs font-medium text-red-600">
                 {errors.phone}
               </p>
             )}
           </div>
         </div>
 
-        {/* 3. Service Needed */}
         <div>
           <label
             htmlFor="booking-service"
-            className="mb-1.5 block text-sm font-medium text-ink"
+            className="mb-1 block text-xs font-semibold text-ink"
           >
             Service Needed
           </label>
@@ -218,7 +209,7 @@ export default function BookingForm({
             name="service"
             value={service}
             onChange={(e) => setService(e.target.value)}
-            className="min-h-[48px] w-full rounded-xl border border-slate-300 bg-white px-3.5 text-base text-ink transition-colors focus:border-brand focus:outline-none sm:text-[15px]"
+            className="min-h-[46px] w-full rounded-xl border border-slate-300 bg-white px-3.5 text-base text-ink transition-colors focus:border-brand focus:outline-none sm:text-[15px]"
           >
             {SERVICES.map((item) => (
               <option key={item.slug} value={item.title}>
@@ -228,12 +219,11 @@ export default function BookingForm({
           </select>
         </div>
 
-        {/* 4. Preferred Day/Time Slot */}
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid gap-3.5 sm:grid-cols-2">
           <div>
             <label
               htmlFor="booking-day"
-              className="mb-1.5 block text-sm font-medium text-ink"
+              className="mb-1 block text-xs font-semibold text-ink"
             >
               Preferred Day
             </label>
@@ -242,7 +232,7 @@ export default function BookingForm({
               name="preferredDay"
               value={preferredDay}
               onChange={(e) => setPreferredDay(e.target.value)}
-              className="min-h-[48px] w-full rounded-xl border border-slate-300 bg-white px-3.5 text-base text-ink transition-colors focus:border-brand focus:outline-none sm:text-[15px]"
+              className="min-h-[46px] w-full rounded-xl border border-slate-300 bg-white px-3.5 text-base text-ink transition-colors focus:border-brand focus:outline-none sm:text-[15px]"
             >
               {DAY_OPTIONS.map((day) => (
                 <option key={day} value={day}>
@@ -255,16 +245,16 @@ export default function BookingForm({
           <div>
             <label
               htmlFor="booking-time"
-              className="mb-1.5 block text-sm font-medium text-ink"
+              className="mb-1 block text-xs font-semibold text-ink"
             >
-              Preferred Time Slot
+              Time Slot
             </label>
             <select
               id="booking-time"
               name="preferredTime"
               value={preferredTime}
               onChange={(e) => setPreferredTime(e.target.value)}
-              className="min-h-[48px] w-full rounded-xl border border-slate-300 bg-white px-3.5 text-base text-ink transition-colors focus:border-brand focus:outline-none sm:text-[15px]"
+              className="min-h-[46px] w-full rounded-xl border border-slate-300 bg-white px-3.5 text-base text-ink transition-colors focus:border-brand focus:outline-none sm:text-[15px]"
             >
               {TIME_SLOTS.map((slot) => (
                 <option key={slot} value={slot}>
@@ -275,63 +265,61 @@ export default function BookingForm({
           </div>
         </div>
 
-        {/* 5. Consent Checkbox */}
-        <div className="pt-1">
-          <label className="flex min-h-[48px] cursor-pointer items-start gap-3 rounded-xl border border-slate-200 bg-surface p-3.5 text-sm leading-snug text-ink-muted">
+        <div>
+          <label className="flex min-h-[44px] cursor-pointer items-center gap-2.5 rounded-xl bg-surface px-3 py-2 text-xs leading-snug text-ink-muted">
             <input
               type="checkbox"
               name="consent"
               checked={consent}
               onChange={(e) => {
                 setConsent(e.target.checked);
-                if (errors.consent) setErrors((prev) => ({ ...prev, consent: undefined }));
+                if (errors.consent)
+                  setErrors((prev) => ({ ...prev, consent: undefined }));
               }}
-              className="mt-0.5 h-5 w-5 shrink-0 rounded border-slate-300 text-brand accent-brand"
+              className="h-4 w-4 shrink-0 rounded border-slate-300 accent-brand"
             />
             <span>
-              I agree to share these details via WhatsApp so the clinic can confirm
-              my appointment slot. <span className="text-red-600">*</span>
+              I agree to share these details via WhatsApp to confirm my slot.{" "}
+              <span className="text-red-600">*</span>
             </span>
           </label>
           {errors.consent && (
-            <p className="mt-1.5 text-xs font-medium text-red-600">
+            <p className="mt-1 text-xs font-medium text-red-600">
               {errors.consent}
             </p>
           )}
         </div>
 
-        {/* Primary WhatsApp CTA */}
         <button
           type="submit"
-          className="flex min-h-[52px] w-full items-center justify-center gap-2.5 rounded-xl bg-whatsapp px-5 text-[15px] font-bold tracking-wide text-white shadow-soft transition-colors hover:bg-whatsapp-dark active:scale-[0.99]"
+          className="flex min-h-[50px] w-full items-center justify-center gap-2 rounded-xl bg-whatsapp px-5 text-[15px] font-bold text-white shadow-soft transition-colors hover:bg-whatsapp-dark active:scale-[0.99]"
         >
           <WhatsAppIcon className="h-5 w-5 shrink-0" />
           <span>Book via WhatsApp</span>
         </button>
 
-        {/* Fallback Controls */}
-        <div className="grid gap-2.5 pt-1 sm:grid-cols-2">
+        <div className="grid grid-cols-2 gap-2.5">
           <button
             type="button"
             onClick={handleCopyMessage}
-            className="flex min-h-[46px] w-full items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-4 text-sm font-semibold text-ink transition-colors hover:bg-surface"
+            className="flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3 text-xs font-semibold text-ink transition-colors hover:bg-surface sm:text-sm"
           >
             {copied ? (
               <>
                 <Check className="h-4 w-4 text-whatsapp" aria-hidden="true" />
-                <span>Booking Message Copied</span>
+                <span>Copied</span>
               </>
             ) : (
               <>
                 <Copy className="h-4 w-4 text-ink-muted" aria-hidden="true" />
-                <span>Copy Booking Message</span>
+                <span>Copy Message</span>
               </>
             )}
           </button>
 
           <a
             href={`tel:${CLINIC_INFO.phoneNumber}`}
-            className="flex min-h-[46px] w-full items-center justify-center gap-2 rounded-xl border border-brand/25 bg-brand-light px-4 text-sm font-semibold text-brand transition-colors hover:bg-brand hover:text-white"
+            className="flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-brand/25 bg-brand-light px-3 text-xs font-semibold text-brand transition-colors hover:bg-brand hover:text-white sm:text-sm"
           >
             <Phone className="h-4 w-4" aria-hidden="true" />
             <span>Call Clinic</span>
@@ -339,21 +327,11 @@ export default function BookingForm({
         </div>
 
         {submittedPreview && (
-          <div className="rounded-xl border border-emerald-200 bg-whatsapp-light p-3.5 text-sm text-ink">
-            <p className="font-semibold text-whatsapp-dark">
-              WhatsApp message prepared
-            </p>
-            <p className="mt-1 text-xs text-ink-muted">
-              If WhatsApp did not open automatically, tap &ldquo;Copy Booking Message&rdquo;
-              or &ldquo;Call Clinic&rdquo; above.
-            </p>
-          </div>
+          <p className="rounded-xl border border-emerald-200 bg-whatsapp-light px-3 py-2 text-center text-xs font-medium text-whatsapp-dark">
+            Message ready — if WhatsApp didn&rsquo;t open, tap Copy Message or
+            Call Clinic.
+          </p>
         )}
-
-        <p className="text-center text-xs text-ink-subtle">
-          Demo mode: links point to placeholder test number{" "}
-          <span className="font-mono font-medium">{CLINIC_INFO.whatsappNumber}</span>.
-        </p>
       </form>
     </section>
   );

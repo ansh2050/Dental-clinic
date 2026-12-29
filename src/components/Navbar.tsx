@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import { ChevronDown, Menu, X } from "lucide-react";
 import { CLINIC_INFO } from "@/data/clinic";
 import { SERVICES } from "@/data/services";
-import { EkdantLogoMark, ServiceIcon } from "@/components/BrandIcons";
+import { EkdantLogoMark } from "@/components/BrandIcons";
 
 export default function Navbar() {
   const pathname = usePathname();
@@ -97,7 +97,7 @@ export default function Navbar() {
             Home
           </Link>
 
-          {/* Services Dropdown */}
+          {/* Clean Text-Only Services Dropdown */}
           <div className="relative" ref={dropdownRef}>
             <button
               type="button"
@@ -121,7 +121,7 @@ export default function Navbar() {
             {desktopDropdownOpen && (
               <div
                 role="menu"
-                className="absolute left-0 top-full mt-2 w-[320px] rounded-2xl border border-slate-200 bg-white p-2 shadow-float"
+                className="absolute left-0 top-full mt-2 w-64 rounded-2xl border border-slate-200 bg-white p-2 shadow-float"
               >
                 <div className="grid gap-0.5">
                   {SERVICES.map((service) => {
@@ -132,21 +132,13 @@ export default function Navbar() {
                         href={`/services/${service.slug}`}
                         role="menuitem"
                         onClick={() => setDesktopDropdownOpen(false)}
-                        className={`flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm transition-colors ${
+                        className={`rounded-xl px-3.5 py-2.5 text-sm transition-colors ${
                           active
                             ? "bg-brand-light font-semibold text-brand"
-                            : "text-ink hover:bg-surface"
+                            : "font-medium text-ink hover:bg-surface"
                         }`}
                       >
-                        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-brand-light text-brand">
-                          <ServiceIcon icon={service.icon} className="h-4 w-4" />
-                        </span>
-                        <span className="flex flex-col leading-tight">
-                          <span className="font-medium">{service.title}</span>
-                          <span className="text-[11px] font-normal text-ink-subtle">
-                            {service.category}
-                          </span>
-                        </span>
+                        {service.title}
                       </Link>
                     );
                   })}
@@ -163,7 +155,7 @@ export default function Navbar() {
                 : "text-ink-muted hover:bg-surface hover:text-ink"
             }`}
           >
-            Meet Our Team
+            Team
           </Link>
 
           <Link
@@ -205,7 +197,7 @@ export default function Navbar() {
         <div className="border-t border-slate-200 bg-white lg:hidden">
           <nav
             aria-label="Mobile navigation"
-            className="max-h-[calc(100vh-4rem)] overflow-y-auto px-4 pb-28 pt-3"
+            className="max-h-[calc(100vh-4rem)] overflow-y-auto px-4 pb-24 pt-3"
           >
             <div className="flex flex-col gap-1">
               <Link
@@ -220,7 +212,6 @@ export default function Navbar() {
                 Home
               </Link>
 
-              {/* Expandable Services Accordion */}
               <div className="rounded-xl border border-slate-100 bg-surface/60">
                 <button
                   type="button"
@@ -228,7 +219,7 @@ export default function Navbar() {
                   aria-expanded={mobileServicesOpen}
                   className="flex min-h-[48px] w-full items-center justify-between rounded-xl px-4 text-[15px] font-medium text-ink transition-colors hover:bg-surface"
                 >
-                  <span>Services (8)</span>
+                  <span>Services</span>
                   <ChevronDown
                     className={`h-4 w-4 text-ink-muted transition-transform duration-200 ${
                       mobileServicesOpen ? "rotate-180" : ""
@@ -240,23 +231,19 @@ export default function Navbar() {
                   data-open={mobileServicesOpen}
                 >
                   <div className="accordion-inner">
-                    <div className="flex flex-col gap-1 px-2 pb-2">
+                    <div className="flex flex-col gap-0.5 px-2 pb-2">
                       {SERVICES.map((service) => (
                         <Link
                           key={service.slug}
                           href={`/services/${service.slug}`}
                           onClick={() => setMobileMenuOpen(false)}
-                          className={`flex min-h-[44px] items-center gap-3 rounded-lg px-3 text-sm transition-colors ${
+                          className={`flex min-h-[44px] items-center rounded-lg px-3 text-sm transition-colors ${
                             pathname?.startsWith(`/services/${service.slug}`)
                               ? "bg-white font-semibold text-brand shadow-sm"
                               : "text-ink-muted hover:bg-white hover:text-ink"
                           }`}
                         >
-                          <ServiceIcon
-                            icon={service.icon}
-                            className="h-4 w-4 shrink-0 text-brand"
-                          />
-                          <span>{service.title}</span>
+                          {service.title}
                         </Link>
                       ))}
                     </div>
@@ -273,7 +260,7 @@ export default function Navbar() {
                     : "text-ink hover:bg-surface"
                 }`}
               >
-                Meet Our Team
+                Team
               </Link>
 
               <Link

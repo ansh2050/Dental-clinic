@@ -1,14 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import {
-  Anchor,
-  Crown,
-  Globe,
-  ShieldCheck,
-  Smile,
-  Sparkles,
-} from "lucide-react";
+import { Anchor, Crown, ShieldCheck, Smile, Sparkles } from "lucide-react";
 import type { ImpactStat } from "@/data/clinic";
 
 interface AnimatedCountersProps {
@@ -24,8 +17,6 @@ function StatIcon({ icon }: { icon: ImpactStat["icon"] }) {
       return <Crown className={cls} aria-hidden="true" />;
     case "star":
       return <Sparkles className={cls} aria-hidden="true" />;
-    case "globe":
-      return <Globe className={cls} aria-hidden="true" />;
     case "shield":
       return <ShieldCheck className={cls} aria-hidden="true" />;
     case "implant":
@@ -44,10 +35,12 @@ function CounterCard({
   stat,
   started,
   staggered,
+  spanOnMobile,
 }: {
   stat: ImpactStat;
   started: boolean;
   staggered: boolean;
+  spanOnMobile: boolean;
 }) {
   const [displayValue, setDisplayValue] = useState(0);
 
@@ -70,7 +63,6 @@ function CounterCard({
     function tick(now: number) {
       const elapsed = now - startTime;
       const progress = Math.min(elapsed / duration, 1);
-      // Cubic ease-out
       const eased = 1 - Math.pow(1 - progress, 3);
       setDisplayValue(stat.value * eased);
 
@@ -89,12 +81,12 @@ function CounterCard({
     <div
       className={`flex flex-col items-center rounded-2xl border border-slate-200/80 bg-white px-3 py-6 text-center shadow-sm transition-transform duration-200 hover:-translate-y-0.5 sm:px-4 ${
         staggered ? "lg:mt-8" : "lg:mb-8"
-      }`}
+      } ${spanOnMobile ? "col-span-2 sm:col-span-1" : ""}`}
     >
       <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-light/70">
         <StatIcon icon={stat.icon} />
       </div>
-      <p className="text-2xl font-bold tracking-tight text-brand-dark sm:text-[28px] tabular-nums">
+      <p className="text-2xl font-bold tracking-tight text-brand-dark tabular-nums sm:text-[28px]">
         {formatNumber(started ? displayValue : 0, stat.decimals)}
         <span className="text-brand-accent">{stat.suffix}</span>
       </p>
@@ -155,13 +147,14 @@ export default function AnimatedCounters({ stats }: AnimatedCountersProps) {
           </h2>
         </div>
 
-        <div className="mt-8 grid grid-cols-2 gap-3.5 sm:grid-cols-3 sm:gap-4 lg:mt-10 lg:grid-cols-6 lg:items-start">
+        <div className="mt-8 grid grid-cols-2 gap-3.5 sm:grid-cols-3 sm:gap-4 lg:mt-10 lg:grid-cols-5 lg:items-start">
           {stats.map((stat, index) => (
             <CounterCard
               key={stat.id}
               stat={stat}
               started={hasStarted}
               staggered={index % 2 === 1}
+              spanOnMobile={index === stats.length - 1 && stats.length % 2 === 1}
             />
           ))}
         </div>

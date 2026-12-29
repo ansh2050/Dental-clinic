@@ -5,6 +5,7 @@ import { ChevronRight } from "lucide-react";
 import { CLINIC_INFO } from "@/data/clinic";
 import { SERVICES, getServiceBySlug } from "@/data/services";
 import { DEFAULT_SERVICE_FAQS, SERVICE_FAQS } from "@/data/faqs";
+import ProcessRoadmap from "@/components/ProcessRoadmap";
 import FaqAccordion from "@/components/FaqAccordion";
 import BookingForm from "@/components/BookingForm";
 
@@ -41,9 +42,9 @@ export default function ServiceDetailPage({
 
   return (
     <div className="w-full">
-      {/* SECTION 1 — What It Is (Breadcrumb + Title + Short Plain-English Explanation) */}
+      {/* 1. What It Is (Breadcrumb + Title + Short Plain-English Explanation + Service Photo) */}
       <section className="border-b border-slate-200 bg-surface px-4 pb-10 pt-4 sm:px-6 sm:pb-12 sm:pt-5">
-        <div className="mx-auto max-w-4xl">
+        <div className="mx-auto max-w-5xl">
           <nav
             aria-label="Breadcrumb"
             className="flex flex-wrap items-center gap-1.5 text-xs text-ink-muted sm:text-[13px]"
@@ -59,19 +60,47 @@ export default function ServiceDetailPage({
             <span className="font-medium text-ink">{service.title}</span>
           </nav>
 
-          <p className="mt-6 text-xs font-semibold uppercase tracking-wider text-brand">
-            {service.group}
-          </p>
-          <h1 className="mt-2 text-3xl font-bold tracking-tight text-ink sm:text-4xl">
-            {service.title}
-          </h1>
-          <p className="mt-4 max-w-3xl text-base leading-relaxed text-ink-muted sm:text-[17px]">
-            {service.explanation}
-          </p>
+          <div className="mt-6 grid items-center gap-8 md:grid-cols-12">
+            <div className="md:col-span-7">
+              <p className="text-xs font-semibold uppercase tracking-wider text-brand">
+                {service.group}
+              </p>
+              <h1 className="mt-2 text-3xl font-bold tracking-tight text-ink sm:text-4xl">
+                {service.title}
+              </h1>
+              <p className="mt-4 text-base leading-relaxed text-ink-muted sm:text-[17px]">
+                {service.explanation}
+              </p>
+            </div>
+            <div className="md:col-span-5">
+              <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-soft">
+                <img
+                  src={service.image}
+                  alt={service.title}
+                  className="aspect-[4/3] w-full object-cover"
+                />
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* SECTION 2 — Real Transformation (Before & After Visual + Compact FAQ Accordion) */}
+      {/* 2. Visual Patient Roadmap */}
+      <section className="border-b border-slate-200 bg-white px-4 py-10 sm:px-6 sm:py-14">
+        <div className="mx-auto max-w-5xl">
+          <div className="mb-8 text-center">
+            <p className="text-xs font-semibold uppercase tracking-wider text-brand">
+              Your Visit Journey
+            </p>
+            <h2 className="mt-1.5 text-2xl font-bold tracking-tight text-ink sm:text-3xl">
+              Patient Roadmap
+            </h2>
+          </div>
+          <ProcessRoadmap steps={service.roadmap} serviceTitle={service.title} />
+        </div>
+      </section>
+
+      {/* 3. Before & After Visual + Compact FAQ */}
       <section className="px-4 py-10 sm:px-6 sm:py-14">
         <div className="mx-auto max-w-4xl">
           <h2 className="text-2xl font-bold tracking-tight text-ink">
@@ -101,7 +130,7 @@ export default function ServiceDetailPage({
         </div>
       </section>
 
-      {/* SECTION 3 — Book Appointment (#book, pre-selected service) */}
+      {/* 4. Bottom Booking Form (#book, pre-selected service) */}
       <section className="border-t border-slate-200 bg-surface px-4 py-10 sm:px-6 sm:py-14">
         <div className="mx-auto max-w-2xl">
           <BookingForm

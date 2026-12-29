@@ -13,13 +13,14 @@ import { GoogleGIcon } from "@/components/BrandIcons";
 import AnimatedCounters from "@/components/AnimatedCounters";
 import BookingForm from "@/components/BookingForm";
 import ClinicCarousel from "@/components/ClinicCarousel";
-import ClinicMapWrapper from "@/components/ClinicMapWrapper";
+import ClinicGallery from "@/components/ClinicGallery";
+import ClinicMap from "@/components/ClinicMap";
 import FaqAccordion from "@/components/FaqAccordion";
 
 export default function HomePage() {
   return (
     <div className="w-full">
-      {/* HERO: Greet immediately with Booking Form + Clinic Image Carousel */}
+      {/* HERO: Greet immediately with Booking Form + Real Clinic Carousel */}
       <section className="bg-gradient-to-b from-surface via-white to-white px-4 pb-10 pt-6 sm:px-6 sm:pb-14 sm:pt-8">
         <div className="mx-auto grid max-w-6xl items-start gap-6 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-5">
@@ -51,7 +52,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ANIMATED "NUMBERS THAT MATTER" */}
+      {/* ANIMATED "NUMBERS THAT MATTER" (5 balanced stats) */}
       <AnimatedCounters stats={IMPACT_STATS} />
 
       {/* SERVICES GRID (Featured 8 cards + direct pills to all 15) */}
@@ -62,8 +63,8 @@ export default function HomePage() {
               Our Services
             </h2>
             <p className="mt-1 text-sm text-ink-muted">
-              15 dental treatments available — tap any card to view details &amp;
-              book.
+              15 dental treatments available — tap any card to view the patient
+              roadmap &amp; book.
             </p>
           </div>
 
@@ -111,12 +112,12 @@ export default function HomePage() {
       {/* FOUNDER SPOTLIGHT (Vision & Mission) */}
       <section className="border-t border-slate-200 bg-white px-4 py-10 sm:px-6 sm:py-14">
         <div className="mx-auto max-w-6xl">
-          <div className="overflow-hidden rounded-3xl border border-slate-200 bg-surface shadow-soft md:grid md:grid-cols-12">
+          <div className="group overflow-hidden rounded-3xl border border-slate-200 bg-surface shadow-soft md:grid md:grid-cols-12">
             <div className="relative aspect-square w-full overflow-hidden bg-white md:col-span-4 md:aspect-auto">
               <img
                 src={FOUNDER_SPOTLIGHT.photo}
                 alt={`${FOUNDER_SPOTLIGHT.name} demo portrait`}
-                className="h-full w-full object-cover object-top"
+                className="h-full w-full object-cover object-top transition-transform duration-300 ease-out group-hover:scale-105"
               />
               <span className="absolute bottom-3 left-3 rounded-full bg-slate-900/70 px-2.5 py-1 text-[11px] font-medium text-white backdrop-blur-sm">
                 {FOUNDER_SPOTLIGHT.photoNote}
@@ -166,7 +167,7 @@ export default function HomePage() {
       </section>
 
       {/* Google Reviews Card Preview */}
-      <section className="border-y border-slate-200 bg-surface px-4 py-10 sm:px-6 sm:py-14">
+      <section className="border-t border-slate-200 bg-surface px-4 py-10 sm:px-6 sm:py-14">
         <div className="mx-auto max-w-6xl">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-center gap-3">
@@ -244,45 +245,60 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Visit the Clinic with Interactive Leaflet + OpenStreetMap */}
-      <section className="px-4 py-10 sm:px-6 sm:py-14">
-        <div className="mx-auto grid max-w-6xl gap-8 lg:grid-cols-12">
-          <div className="lg:col-span-6">
-            <h2 className="text-2xl font-bold tracking-tight text-ink">
-              Visit the Clinic
-            </h2>
-            <div className="mt-4 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-              <ClinicMapWrapper />
-              <div className="space-y-3 p-5 text-sm text-ink-muted">
-                <p className="flex items-start gap-2.5">
-                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-brand" />
-                  <span>{CLINIC_INFO.fullAddress}</span>
-                </p>
-                <p className="flex items-start gap-2.5">
-                  <Clock className="mt-0.5 h-4 w-4 shrink-0 text-brand" />
+      {/* 3-SECTION CLINIC PHOTO GALLERY (Right above Visit the Clinic) */}
+      <ClinicGallery />
+
+      {/* VISIT THE CLINIC — Interactive Google Maps Embed + Address & Timings */}
+      <section className="border-t border-slate-200 bg-surface px-4 py-10 sm:px-6 sm:py-14">
+        <div className="mx-auto max-w-6xl">
+          <h2 className="text-2xl font-bold tracking-tight text-ink sm:text-3xl">
+            Visit the Clinic
+          </h2>
+          <div className="mt-6 grid items-stretch gap-6 lg:grid-cols-12">
+            <div className="lg:col-span-7">
+              <ClinicMap />
+            </div>
+
+            <div className="flex flex-col justify-between gap-6 lg:col-span-5">
+              <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm space-y-4">
+                <p className="flex items-start gap-3 text-sm text-ink-muted">
+                  <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-brand" />
                   <span>
-                    {CLINIC_INFO.daysOpen} · {CLINIC_INFO.timingsMorning} &amp;{" "}
-                    {CLINIC_INFO.timingsEvening}
+                    <strong className="block text-base font-bold text-ink">
+                      {CLINIC_INFO.fullName}
+                    </strong>
+                    {CLINIC_INFO.fullAddress}
+                  </span>
+                </p>
+                <p className="flex items-start gap-3 text-sm text-ink-muted">
+                  <Clock className="mt-0.5 h-5 w-5 shrink-0 text-brand" />
+                  <span>
+                    <strong className="block font-semibold text-ink">
+                      {CLINIC_INFO.daysOpen}
+                    </strong>
+                    Morning: {CLINIC_INFO.timingsMorning}
+                    <br />
+                    Evening: {CLINIC_INFO.timingsEvening}
                   </span>
                 </p>
                 <a
                   href={CLINIC_INFO.googleMapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border border-brand/25 bg-brand-light px-4 text-sm font-semibold text-brand transition-colors hover:bg-brand hover:text-white"
+                  className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-brand px-4 text-sm font-semibold text-white shadow-soft transition-colors hover:bg-brand-dark"
                 >
-                  Get Directions on Google Maps
+                  Open in Google Maps / Get Directions
                   <ExternalLink className="h-4 w-4" aria-hidden="true" />
                 </a>
               </div>
-            </div>
-          </div>
 
-          <div className="lg:col-span-6">
-            <h2 className="mb-4 text-2xl font-bold tracking-tight text-ink">
-              Quick Questions
-            </h2>
-            <FaqAccordion items={GENERAL_FAQS} idPrefix="home-faq" />
+              <div>
+                <h3 className="mb-3 text-lg font-bold text-ink">
+                  Quick Questions
+                </h3>
+                <FaqAccordion items={GENERAL_FAQS} idPrefix="home-faq" />
+              </div>
+            </div>
           </div>
         </div>
       </section>

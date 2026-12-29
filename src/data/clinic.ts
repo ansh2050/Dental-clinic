@@ -1,17 +1,6 @@
 export const DEMO_WHATSAPP = "91XXXXXXXXXX";
 export const DEMO_PHONE = "+91XXXXXXXXXX";
 
-export interface TeamMember {
-  id: string;
-  name: string;
-  qualification: string;
-  role: string;
-  sourceNote: string;
-  bioPlaceholder: string;
-  photo: string;
-  photoStatus: string;
-}
-
 export interface CarouselSlide {
   src: string;
   alt: string;
@@ -24,10 +13,8 @@ export interface ImpactStat {
   decimals?: number;
   suffix: string;
   label: string;
-  icon: "smile" | "crown" | "star" | "globe" | "shield" | "implant";
+  icon: "smile" | "crown" | "star" | "shield" | "implant";
 }
-
-export const CLINIC_COORDS: [number, number] = [26.8231485, 75.8611708];
 
 export const CLINIC_INFO = {
   name: "Ekdant Dental Clinic",
@@ -50,6 +37,10 @@ export const CLINIC_INFO = {
   phoneNumber: DEMO_PHONE,
   phoneDisplay: "+91 XXXXX XXXXX",
 } as const;
+
+// Replace this with the exact "Share -> Embed a map" iframe src URL from Google Maps if needed.
+export const GOOGLE_MAPS_EMBED_URL =
+  "https://maps.google.com/maps?q=Ekdant+Dental+Clinic,+SKIT+College+Rd,+Jagatpura,+Jaipur+302017&t=&z=16&ie=UTF8&iwloc=&output=embed";
 
 export const IMPACT_STATS: ImpactStat[] = [
   {
@@ -75,13 +66,6 @@ export const IMPACT_STATS: ImpactStat[] = [
     icon: "star",
   },
   {
-    id: "countries",
-    value: 15,
-    suffix: "+",
-    label: "Countries Patients",
-    icon: "globe",
-  },
-  {
     id: "rcts",
     value: 3000,
     suffix: "+",
@@ -100,7 +84,6 @@ export const IMPACT_STATS: ImpactStat[] = [
 export const FOUNDER_SPOTLIGHT = {
   heading: "Meet the Founder",
   name: "Dr. Susheel Tanwar",
-  shortLabel: "Dr. Tanwar",
   qualification: "BDS · Dental Surgeon",
   photo: "/images/doctor-1.jpg",
   photoNote: "Demo Portrait",
@@ -112,19 +95,19 @@ export const FOUNDER_SPOTLIGHT = {
 
 export const CAROUSEL_SLIDES: CarouselSlide[] = [
   {
-    src: "/images/clinic-reception.jpg",
-    alt: "Minimalist welcoming dental clinic reception preview",
-    label: "Calm Modern Clinic",
-  },
-  {
-    src: "/images/clinic-smile.jpg",
-    alt: "Healthy bright natural smile preview",
-    label: "Healthy Confident Smiles",
-  },
-  {
-    src: "/images/ekdant-storefront.jpg",
-    alt: "Ekdant Dental & Implant Clinic storefront in Jagatpura, Jaipur",
+    src: "/images/gallery/exterior-clinic.webp",
+    alt: "Ekdant Dental & Implant Clinic exterior entrance on SKIT College Rd, Jagatpura",
     label: "Ekdant Clinic, Jagatpura",
+  },
+  {
+    src: "/images/gallery/interior-operatory.webp",
+    alt: "Treatment room with dental chair and UV sterilizer inside Ekdant Dental Clinic",
+    label: "Clean Treatment Room",
+  },
+  {
+    src: "/images/gallery/interior-waiting.webp",
+    alt: "Sunlit waiting area inside Ekdant Dental Clinic",
+    label: "Welcoming Waiting Area",
   },
 ];
 
@@ -141,31 +124,6 @@ export const DAY_OPTIONS = [
   "This Weekend",
   "Next Available Day",
 ] as const;
-
-export const TEAM_MEMBERS: TeamMember[] = [
-  {
-    id: "dr-susheel-tanwar",
-    name: "Dr. Susheel Tanwar",
-    qualification: "BDS",
-    role: "Dental Surgeon",
-    sourceNote: "Verified from clinic storefront",
-    bioPlaceholder:
-      "Bio, registration details, and real clinic headshot will be updated after clinic approval.",
-    photo: "/images/doctor-1.jpg",
-    photoStatus: "Demo Portrait",
-  },
-  {
-    id: "dr-deepak-singh",
-    name: "Dr. Deepak Singh",
-    qualification: "MDS",
-    role: "Oral Radiologist & Implantologist",
-    sourceNote: "Verified from clinic storefront",
-    bioPlaceholder:
-      "Bio, specialist focus, and real clinic headshot will be updated after clinic approval.",
-    photo: "/images/doctor-2.jpg",
-    photoStatus: "Demo Portrait",
-  },
-];
 
 export function buildWhatsAppBookingMessage(params: {
   fullName: string;

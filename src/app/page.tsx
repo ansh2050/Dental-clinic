@@ -1,12 +1,19 @@
 import Link from "next/link";
-import { ArrowRight, ExternalLink, MapPin, Clock, Star } from "lucide-react";
-import { CAROUSEL_SLIDES, CLINIC_INFO } from "@/data/clinic";
-import { SERVICES } from "@/data/services";
+import { ArrowRight, Clock, ExternalLink, MapPin, Star } from "lucide-react";
+import {
+  CAROUSEL_SLIDES,
+  CLINIC_INFO,
+  FOUNDER_SPOTLIGHT,
+  IMPACT_STATS,
+} from "@/data/clinic";
+import { FEATURED_HOME_SERVICES, SERVICES } from "@/data/services";
 import { GOOGLE_REVIEW_SUMMARY, REVIEW_CARDS } from "@/data/reviews";
 import { GENERAL_FAQS } from "@/data/faqs";
 import { GoogleGIcon } from "@/components/BrandIcons";
+import AnimatedCounters from "@/components/AnimatedCounters";
 import BookingForm from "@/components/BookingForm";
 import ClinicCarousel from "@/components/ClinicCarousel";
+import ClinicMapWrapper from "@/components/ClinicMapWrapper";
 import FaqAccordion from "@/components/FaqAccordion";
 
 export default function HomePage() {
@@ -15,7 +22,6 @@ export default function HomePage() {
       {/* HERO: Greet immediately with Booking Form + Clinic Image Carousel */}
       <section className="bg-gradient-to-b from-surface via-white to-white px-4 pb-10 pt-6 sm:px-6 sm:pb-14 sm:pt-8">
         <div className="mx-auto grid max-w-6xl items-start gap-6 lg:grid-cols-12 lg:gap-8">
-          {/* Left: Compact Booking Form right at the top */}
           <div className="lg:col-span-5">
             <BookingForm
               heading="Book an Appointment"
@@ -23,7 +29,6 @@ export default function HomePage() {
             />
           </div>
 
-          {/* Right: Visual Clinic Carousel + Minimal Caption */}
           <div className="lg:col-span-7">
             <ClinicCarousel slides={CAROUSEL_SLIDES} />
             <div className="mt-4 flex flex-wrap items-center justify-between gap-3 px-1">
@@ -46,22 +51,24 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Services Grid — Clean Images Only (No Icons, Short Text) */}
+      {/* ANIMATED "NUMBERS THAT MATTER" */}
+      <AnimatedCounters stats={IMPACT_STATS} />
+
+      {/* SERVICES GRID (Featured 8 cards + direct pills to all 15) */}
       <section id="services" className="px-4 py-10 sm:px-6 sm:py-14">
         <div className="mx-auto max-w-6xl">
-          <div className="flex flex-wrap items-end justify-between gap-3">
-            <div>
-              <h2 className="text-2xl font-bold tracking-tight text-ink sm:text-3xl">
-                Our Services
-              </h2>
-              <p className="mt-1 text-sm text-ink-muted">
-                Tap any service to view steps, FAQs, and book.
-              </p>
-            </div>
+          <div>
+            <h2 className="text-2xl font-bold tracking-tight text-ink sm:text-3xl">
+              Our Services
+            </h2>
+            <p className="mt-1 text-sm text-ink-muted">
+              15 dental treatments available — tap any card to view details &amp;
+              book.
+            </p>
           </div>
 
           <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {SERVICES.map((service) => (
+            {FEATURED_HOME_SERVICES.map((service) => (
               <Link
                 key={service.slug}
                 href={`/services/${service.slug}`}
@@ -85,10 +92,80 @@ export default function HomePage() {
               </Link>
             ))}
           </div>
+
+          {/* All 15 Services Quick Links */}
+          <div className="mt-6 flex flex-wrap gap-2">
+            {SERVICES.map((service) => (
+              <Link
+                key={service.slug}
+                href={`/services/${service.slug}`}
+                className="inline-flex min-h-[38px] items-center rounded-full border border-slate-200 bg-surface px-3.5 text-xs font-medium text-ink transition-colors hover:border-brand/40 hover:bg-brand-light hover:text-brand sm:text-[13px]"
+              >
+                {service.title}
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
 
-      {/* Google Reviews Card Preview (With Profile Avatars) */}
+      {/* FOUNDER SPOTLIGHT (Vision & Mission) */}
+      <section className="border-t border-slate-200 bg-white px-4 py-10 sm:px-6 sm:py-14">
+        <div className="mx-auto max-w-6xl">
+          <div className="overflow-hidden rounded-3xl border border-slate-200 bg-surface shadow-soft md:grid md:grid-cols-12">
+            <div className="relative aspect-square w-full overflow-hidden bg-white md:col-span-4 md:aspect-auto">
+              <img
+                src={FOUNDER_SPOTLIGHT.photo}
+                alt={`${FOUNDER_SPOTLIGHT.name} demo portrait`}
+                className="h-full w-full object-cover object-top"
+              />
+              <span className="absolute bottom-3 left-3 rounded-full bg-slate-900/70 px-2.5 py-1 text-[11px] font-medium text-white backdrop-blur-sm">
+                {FOUNDER_SPOTLIGHT.photoNote}
+              </span>
+            </div>
+
+            <div className="flex flex-col justify-center p-6 sm:p-9 md:col-span-8">
+              <p className="text-xs font-semibold uppercase tracking-wider text-brand">
+                {FOUNDER_SPOTLIGHT.heading}
+              </p>
+              <h2 className="mt-1.5 text-2xl font-bold tracking-tight text-ink sm:text-3xl">
+                {FOUNDER_SPOTLIGHT.name}
+              </h2>
+              <p className="text-sm font-semibold text-brand-dark">
+                {FOUNDER_SPOTLIGHT.qualification}
+              </p>
+
+              <div className="mt-5 grid gap-4 sm:grid-cols-2">
+                <div className="rounded-2xl border border-slate-200 bg-white p-4">
+                  <p className="text-xs font-bold uppercase tracking-wider text-brand">
+                    Vision
+                  </p>
+                  <p className="mt-1.5 text-sm leading-relaxed text-ink-muted">
+                    {FOUNDER_SPOTLIGHT.vision}
+                  </p>
+                </div>
+                <div className="rounded-2xl border border-slate-200 bg-white p-4">
+                  <p className="text-xs font-bold uppercase tracking-wider text-brand">
+                    Mission
+                  </p>
+                  <p className="mt-1.5 text-sm leading-relaxed text-ink-muted">
+                    {FOUNDER_SPOTLIGHT.mission}
+                  </p>
+                </div>
+              </div>
+
+              <Link
+                href="/team"
+                className="mt-5 inline-flex min-h-[44px] w-fit items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-4 text-sm font-semibold text-brand-dark transition-colors hover:border-brand/40 hover:text-brand"
+              >
+                Meet Our Team
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Google Reviews Card Preview */}
       <section className="border-y border-slate-200 bg-surface px-4 py-10 sm:px-6 sm:py-14">
         <div className="mx-auto max-w-6xl">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
@@ -167,21 +244,15 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Compact Visit Us + Quick FAQs */}
+      {/* Visit the Clinic with Interactive Leaflet + OpenStreetMap */}
       <section className="px-4 py-10 sm:px-6 sm:py-14">
         <div className="mx-auto grid max-w-6xl gap-8 lg:grid-cols-12">
-          <div className="lg:col-span-5">
+          <div className="lg:col-span-6">
             <h2 className="text-2xl font-bold tracking-tight text-ink">
               Visit the Clinic
             </h2>
-            <div className="mt-4 overflow-hidden rounded-2xl border border-slate-200 bg-white">
-              <div className="aspect-[16/10] w-full overflow-hidden bg-surface">
-                <img
-                  src="/images/ekdant-storefront.jpg"
-                  alt="Ekdant Dental & Implant Clinic exterior"
-                  className="h-full w-full object-cover object-top"
-                />
-              </div>
+            <div className="mt-4 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+              <ClinicMapWrapper />
               <div className="space-y-3 p-5 text-sm text-ink-muted">
                 <p className="flex items-start gap-2.5">
                   <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-brand" />
@@ -200,14 +271,14 @@ export default function HomePage() {
                   rel="noopener noreferrer"
                   className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border border-brand/25 bg-brand-light px-4 text-sm font-semibold text-brand transition-colors hover:bg-brand hover:text-white"
                 >
-                  Open in Google Maps
+                  Get Directions on Google Maps
                   <ExternalLink className="h-4 w-4" aria-hidden="true" />
                 </a>
               </div>
             </div>
           </div>
 
-          <div className="lg:col-span-7">
+          <div className="lg:col-span-6">
             <h2 className="mb-4 text-2xl font-bold tracking-tight text-ink">
               Quick Questions
             </h2>

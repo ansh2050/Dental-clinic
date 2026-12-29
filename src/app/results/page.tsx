@@ -117,11 +117,11 @@ export default function ResultsPage() {
         <div className="mx-auto max-w-6xl">
           <div className="max-w-xl">
             <h2 className="text-2xl font-bold tracking-tight text-ink sm:text-3xl">
-              Before &amp; After
+              Smile Transformations
             </h2>
             <p className="mt-1 text-sm text-ink-muted">
-              Sample demo comparisons showing how consented clinic photos will
-              be displayed.
+              Sample before &amp; after comparisons showing how consented clinic
+              photos will be displayed.
             </p>
           </div>
 

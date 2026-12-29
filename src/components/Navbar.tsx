@@ -5,7 +5,11 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ChevronDown, Menu, X } from "lucide-react";
 import { CLINIC_INFO } from "@/data/clinic";
-import { SERVICES } from "@/data/services";
+import {
+  SERVICES,
+  SERVICE_GROUPS,
+  getServicesByGroup,
+} from "@/data/services";
 import { EkdantLogoMark } from "@/components/BrandIcons";
 
 export default function Navbar() {
@@ -97,7 +101,7 @@ export default function Navbar() {
             Home
           </Link>
 
-          {/* Clean Text-Only Services Dropdown */}
+          {/* 3-Column Desktop Mega-Menu for all 15 Services */}
           <div className="relative" ref={dropdownRef}>
             <button
               type="button"
@@ -121,27 +125,38 @@ export default function Navbar() {
             {desktopDropdownOpen && (
               <div
                 role="menu"
-                className="absolute left-0 top-full mt-2 w-64 rounded-2xl border border-slate-200 bg-white p-2 shadow-float"
+                className="fixed left-1/2 top-[68px] z-50 w-[min(760px,calc(100vw-2rem))] -translate-x-1/2 rounded-2xl border border-slate-200 bg-white p-5 shadow-float"
               >
-                <div className="grid gap-0.5">
-                  {SERVICES.map((service) => {
-                    const active = pathname?.startsWith(`/services/${service.slug}`);
-                    return (
-                      <Link
-                        key={service.slug}
-                        href={`/services/${service.slug}`}
-                        role="menuitem"
-                        onClick={() => setDesktopDropdownOpen(false)}
-                        className={`rounded-xl px-3.5 py-2.5 text-sm transition-colors ${
-                          active
-                            ? "bg-brand-light font-semibold text-brand"
-                            : "font-medium text-ink hover:bg-surface"
-                        }`}
-                      >
-                        {service.title}
-                      </Link>
-                    );
-                  })}
+                <div className="grid grid-cols-3 gap-6">
+                  {SERVICE_GROUPS.map((group) => (
+                    <div key={group}>
+                      <p className="mb-2.5 border-b border-slate-100 pb-1.5 text-[11px] font-bold uppercase tracking-wider text-brand">
+                        {group}
+                      </p>
+                      <div className="flex flex-col gap-0.5">
+                        {getServicesByGroup(group).map((service) => {
+                          const active = pathname?.startsWith(
+                            `/services/${service.slug}`
+                          );
+                          return (
+                            <Link
+                              key={service.slug}
+                              href={`/services/${service.slug}`}
+                              role="menuitem"
+                              onClick={() => setDesktopDropdownOpen(false)}
+                              className={`rounded-lg px-2.5 py-2 text-sm transition-colors ${
+                                active
+                                  ? "bg-brand-light font-semibold text-brand"
+                                  : "font-medium text-ink hover:bg-surface"
+                              }`}
+                            >
+                              {service.title}
+                            </Link>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  ))}
                 </div>
               </div>
             )}
@@ -212,6 +227,7 @@ export default function Navbar() {
                 Home
               </Link>
 
+              {/* Expandable Services Accordion (all 15 services) */}
               <div className="rounded-xl border border-slate-100 bg-surface/60">
                 <button
                   type="button"
@@ -219,7 +235,7 @@ export default function Navbar() {
                   aria-expanded={mobileServicesOpen}
                   className="flex min-h-[48px] w-full items-center justify-between rounded-xl px-4 text-[15px] font-medium text-ink transition-colors hover:bg-surface"
                 >
-                  <span>Services</span>
+                  <span>Services ({SERVICES.length})</span>
                   <ChevronDown
                     className={`h-4 w-4 text-ink-muted transition-transform duration-200 ${
                       mobileServicesOpen ? "rotate-180" : ""

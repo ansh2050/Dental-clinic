@@ -18,6 +18,17 @@ export interface CarouselSlide {
   label: string;
 }
 
+export interface ImpactStat {
+  id: string;
+  value: number;
+  decimals?: number;
+  suffix: string;
+  label: string;
+  icon: "smile" | "crown" | "star" | "globe" | "shield" | "implant";
+}
+
+export const CLINIC_COORDS: [number, number] = [26.8231485, 75.8611708];
+
 export const CLINIC_INFO = {
   name: "Ekdant Dental Clinic",
   fullName: "Ekdant Dental & Implant Clinic",
@@ -38,6 +49,65 @@ export const CLINIC_INFO = {
   whatsappNumber: DEMO_WHATSAPP,
   phoneNumber: DEMO_PHONE,
   phoneDisplay: "+91 XXXXX XXXXX",
+} as const;
+
+export const IMPACT_STATS: ImpactStat[] = [
+  {
+    id: "happy-smiles",
+    value: 10000,
+    suffix: "+",
+    label: "Happy Smiles Delivered",
+    icon: "smile",
+  },
+  {
+    id: "crowns",
+    value: 2500,
+    suffix: "+",
+    label: "Crowns",
+    icon: "crown",
+  },
+  {
+    id: "rating",
+    value: 4.9,
+    decimals: 1,
+    suffix: "★",
+    label: "Rating",
+    icon: "star",
+  },
+  {
+    id: "countries",
+    value: 15,
+    suffix: "+",
+    label: "Countries Patients",
+    icon: "globe",
+  },
+  {
+    id: "rcts",
+    value: 3000,
+    suffix: "+",
+    label: "RCT's",
+    icon: "shield",
+  },
+  {
+    id: "implants",
+    value: 1000,
+    suffix: "+",
+    label: "Dental Implants",
+    icon: "implant",
+  },
+];
+
+export const FOUNDER_SPOTLIGHT = {
+  heading: "Meet the Founder",
+  name: "Dr. Susheel Tanwar",
+  shortLabel: "Dr. Tanwar",
+  qualification: "BDS · Dental Surgeon",
+  photo: "/images/doctor-1.jpg",
+  photoNote: "Demo Portrait",
+  vision:
+    "Deliver honest, gentle, and modern dental care in Jagatpura where every patient feels heard and informed before treatment begins.",
+  mission:
+    "Combine clean clinical protocols, transparent communication, and flexible morning & evening hours across all 7 days for families and students.",
 } as const;
 
 export const CAROUSEL_SLIDES: CarouselSlide[] = [
@@ -70,25 +140,6 @@ export const DAY_OPTIONS = [
   "Tomorrow",
   "This Weekend",
   "Next Available Day",
-] as const;
-
-export const CLINIC_STANDARDS = [
-  {
-    title: "Open All 7 Days",
-    description: "Morning (9–2) & Evening (5–9) slots daily.",
-  },
-  {
-    title: "4.9★ Google Rated",
-    description: "Trusted by 455+ patients in Jagatpura.",
-  },
-  {
-    title: "All Care Under One Roof",
-    description: "Cleaning, RCT, implants, braces & smile care.",
-  },
-  {
-    title: "Instant WhatsApp Booking",
-    description: "Request your preferred slot in seconds.",
-  },
 ] as const;
 
 export const TEAM_MEMBERS: TeamMember[] = [

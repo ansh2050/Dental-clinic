@@ -1,330 +1,221 @@
-export interface ProcedureStep {
-  title: string;
-  description: string;
-}
-
 export interface ServiceItem {
   slug: string;
   title: string;
   shortTitle: string;
-  category: string;
+  group: "Restorative & Implants" | "Cosmetic & Alignment" | "Preventive & Surgery";
   summary: string;
-  overview: string;
+  explanation: string;
   image: string;
-  idealFor: string[];
-  steps: ProcedureStep[];
-  visitNote: string;
-  videoTitle: string;
-  relatedSlugs: string[];
+  beforeAfterImage: string;
+  beforeAfterLabel: string;
 }
+
+export const SERVICE_GROUPS: ServiceItem["group"][] = [
+  "Restorative & Implants",
+  "Cosmetic & Alignment",
+  "Preventive & Surgery",
+];
 
 export const SERVICES: ServiceItem[] = [
   {
-    slug: "root-canal-treatment",
-    title: "Root Canal Treatment",
-    shortTitle: "Root Canal",
-    category: "Restorative",
-    summary: "Save infected teeth gently and relieve toothache.",
-    overview:
-      "When deep decay reaches the inner pulp of a tooth, a root canal cleans the inside carefully and seals the tooth to preserve your natural structure.",
-    image: "/images/service-extraction.jpg",
-    idealFor: [
-      "Persistent toothache or hot/cold sensitivity",
-      "Deep cavities affecting the tooth nerve",
-      "Gum tenderness near a specific tooth",
-      "Cracked or injured teeth",
-    ],
-    steps: [
-      {
-        title: "Exam & X-Ray",
-        description: "Check root shape and decay depth with imaging.",
-      },
-      {
-        title: "Local Numbing",
-        description: "Area is numbed thoroughly for a calm visit.",
-      },
-      {
-        title: "Gentle Cleaning",
-        description: "Affected tissue is cleared and canals cleaned.",
-      },
-      {
-        title: "Seal & Plan",
-        description: "Tooth is sealed; crown advised if needed.",
-      },
-    ],
-    visitNote:
-      "Exact number of visits and crown advice depend on your in-clinic exam.",
-    videoTitle: "Root Canal Treatment Overview",
-    relatedSlugs: ["crown-and-bridge", "scaling-and-polishing", "surgical-extraction"],
+    slug: "fixed-dentures",
+    title: "Fixed Dentures",
+    shortTitle: "Fixed Dentures",
+    group: "Restorative & Implants",
+    summary: "Secure, non-removable full-arch teeth replacement.",
+    explanation:
+      "Fixed dentures replace multiple or all missing teeth using stable implants or anchor supports so they stay firmly in place. They help patients chew everyday foods comfortably and speak naturally without worrying about slipping plates. Your dentist evaluates jawbone support first and recommends the best fixed option for your smile.",
+    image: "/images/ba-crowns.jpg",
+    beforeAfterImage: "/images/results/veneers-ba.jpg",
+    beforeAfterLabel: "Fixed Restoration Preview",
   },
   {
     slug: "dental-implants",
     title: "Dental Implants",
     shortTitle: "Dental Implants",
-    category: "Replacement",
-    summary: "Fixed, natural-looking replacement for missing teeth.",
-    overview:
-      "A small biocompatible post replaces a missing tooth root and supports a custom shade-matched crown for comfortable chewing.",
+    group: "Restorative & Implants",
+    summary: "Permanent tooth roots supporting natural-looking crowns.",
+    explanation:
+      "A dental implant replaces a missing tooth root with a small titanium post placed gently into the jawbone. Once healed, a custom tooth-coloured crown is attached to look, feel, and function like a natural tooth. Implants are ideal for replacing single or multiple missing teeth without grinding down healthy neighbours.",
     image: "/images/clinic-reception.jpg",
-    idealFor: [
-      "One or more missing teeth",
-      "Fixed alternative to removable dentures",
-      "Supporting neighbouring tooth alignment",
-      "Replacing a non-restorable tooth",
-    ],
-    steps: [
-      {
-        title: "Consultation",
-        description: "Review bone support, gum health, and bite.",
-      },
-      {
-        title: "Placement",
-        description: "Implant post positioned under local anaesthesia.",
-      },
-      {
-        title: "Healing",
-        description: "Bone bonds securely with routine follow-ups.",
-      },
-      {
-        title: "Crown Fit",
-        description: "Custom natural-looking crown attached.",
-      },
-    ],
-    visitNote: "Implant timelines vary by bone health and healing.",
-    videoTitle: "Dental Implants Step by Step",
-    relatedSlugs: ["crown-and-bridge", "surgical-extraction", "veneers-smile-designing"],
+    beforeAfterImage: "/images/results/rct-restore-ba.jpg",
+    beforeAfterLabel: "Restorative Smile Preview",
   },
   {
-    slug: "scaling-and-polishing",
-    title: "Scaling & Polishing",
-    shortTitle: "Scaling & Polishing",
-    category: "Preventive",
-    summary: "Professional cleaning for healthy gums and fresh breath.",
-    overview:
-      "Gentle ultrasonic scaling removes plaque and hardened tartar along the gumline, followed by smooth polishing to lift light surface stains.",
-    image: "/images/service-scaling.jpg",
-    idealFor: [
-      "Tartar buildup along the gumline",
-      "Bleeding gums while brushing",
-      "Persistent bad breath",
-      "Routine 6-month check-ups",
-    ],
-    steps: [
-      {
-        title: "Gum Check",
-        description: "Quick review of plaque and gum health.",
-      },
-      {
-        title: "Ultrasonic Scaling",
-        description: "Gently loosens hardened tartar deposits.",
-      },
-      {
-        title: "Polishing",
-        description: "Smooths enamel and lifts surface stains.",
-      },
-      {
-        title: "Care Tips",
-        description: "Simple daily brushing & flossing guidance.",
-      },
-    ],
-    visitNote: "Most routine cleanings finish in a single visit.",
-    videoTitle: "Inside a Cleaning Visit",
-    relatedSlugs: ["teeth-whitening", "root-canal-treatment", "veneers-smile-designing"],
-  },
-  {
-    slug: "teeth-whitening",
-    title: "Teeth Whitening",
-    shortTitle: "Teeth Whitening",
-    category: "Cosmetic",
-    summary: "Dentist-supervised brightening for everyday stains.",
-    overview:
-      "Safe, supervised teeth brightening with gum protection helps reduce staining from tea, coffee, or everyday habits.",
-    image: "/images/service-whitening.jpg",
-    idealFor: [
-      "Tea or coffee discolouration",
-      "Weddings or special occasions",
-      "Supervised alternative to DIY kits",
-      "Healthy teeth free from cavities",
-    ],
-    steps: [
-      {
-        title: "Shade Check",
-        description: "Record current shade and enamel health.",
-      },
-      {
-        title: "Prep Clean",
-        description: "Clear surface plaque for even results.",
-      },
-      {
-        title: "Brightening",
-        description: "Gums shielded; whitening gel applied.",
-      },
-      {
-        title: "Aftercare",
-        description: "Tips to maintain your brighter shade.",
-      },
-    ],
-    visitNote:
-      "Results vary by tooth shade; crowns and fillings do not lighten.",
-    videoTitle: "Teeth Whitening Guide",
-    relatedSlugs: ["scaling-and-polishing", "veneers-smile-designing", "orthodontic-treatment"],
-  },
-  {
-    slug: "orthodontic-treatment",
-    title: "Orthodontic Treatment",
-    shortTitle: "Braces & Aligners",
-    category: "Alignment",
-    summary: "Braces and clear aligners for balanced, straight smiles.",
-    overview:
-      "Gradually align crowded, spaced, or uneven teeth using braces or transparent aligners planned around your bite and daily routine.",
-    image: "/images/service-orthodontics.jpg",
-    idealFor: [
-      "Crowded or overlapping teeth",
-      "Noticeable gaps between teeth",
-      "Overbite, underbite, or crossbite",
-      "Teens and adults seeking alignment",
-    ],
-    steps: [
-      {
-        title: "Assessment",
-        description: "Exam, bite review, and scan or photos.",
-      },
-      {
-        title: "Plan Options",
-        description: "Compare braces and clear aligners.",
-      },
-      {
-        title: "Active Care",
-        description: "Periodic visits to guide tooth movement.",
-      },
-      {
-        title: "Retainers",
-        description: "Keep your new smile steady long-term.",
-      },
-    ],
-    visitNote: "Duration and option choice are confirmed after assessment.",
-    videoTitle: "Braces vs. Clear Aligners",
-    relatedSlugs: ["scaling-and-polishing", "teeth-whitening", "veneers-smile-designing"],
-  },
-  {
-    slug: "crown-and-bridge",
-    title: "Crown & Bridge",
-    shortTitle: "Crown & Bridge",
-    category: "Restorative",
-    summary: "Custom tooth-coloured caps to protect and restore teeth.",
-    overview:
-      "Crowns strengthen weakened or root-canal-treated teeth, while bridges span gaps neatly for natural looks and comfortable chewing.",
-    image: "/images/ba-crowns.jpg",
-    idealFor: [
-      "Protecting a tooth after RCT",
-      "Cracked, worn, or heavily filled teeth",
-      "Fixed replacement for missing gaps",
-      "Restoring balanced tooth shape",
-    ],
-    steps: [
-      {
-        title: "Material Choice",
-        description: "Review durable, tooth-coloured options.",
-      },
-      {
-        title: "Impressions",
-        description: "Conservative shaping & precise scan.",
-      },
-      {
-        title: "Temporary Cap",
-        description: "Protects tooth while lab crafts final piece.",
-      },
-      {
-        title: "Final Fit",
-        description: "Check shade, comfort, and bite.",
-      },
-    ],
-    visitNote: "Material choices and fit timeline are discussed in person.",
-    videoTitle: "How Crowns & Bridges Work",
-    relatedSlugs: ["root-canal-treatment", "dental-implants", "veneers-smile-designing"],
-  },
-  {
-    slug: "veneers-smile-designing",
-    title: "Veneers & Smile Designing",
+    slug: "smile-designing",
+    title: "Smile Designing",
     shortTitle: "Smile Designing",
-    category: "Cosmetic",
-    summary: "Subtle cosmetic refinements tailored to your natural smile.",
-    overview:
-      "Thoughtfully planned veneers or conservative bonding improve chips, spacing, and uneven shapes while preserving natural facial balance.",
+    group: "Cosmetic & Alignment",
+    summary: "Custom cosmetic planning for balanced, natural smiles.",
+    explanation:
+      "Smile designing looks at your tooth shape, shade, spacing, and gum line together to plan natural-looking improvements. Depending on your goals, it may combine whitening, bonding, veneers, or alignment. Every plan starts with a calm conversation so results suit your face and feel effortless.",
     image: "/images/service-veneers.jpg",
-    idealFor: [
-      "Chipped or uneven front teeth",
-      "Small visible gaps",
-      "Stubborn discolouration",
-      "Natural smile refresh",
-    ],
-    steps: [
-      {
-        title: "Consultation",
-        description: "Align on goals, shade, and proportions.",
-      },
-      {
-        title: "Smile Preview",
-        description: "Map shape direction before proceeding.",
-      },
-      {
-        title: "Preparation",
-        description: "Conservative prep and lab impressions.",
-      },
-      {
-        title: "Bonding",
-        description: "Precise placement and smooth polish.",
-      },
-    ],
-    visitNote: "Every smile plan is customized after an in-clinic exam.",
-    videoTitle: "Smile Designing Walkthrough",
-    relatedSlugs: ["teeth-whitening", "orthodontic-treatment", "crown-and-bridge"],
+    beforeAfterImage: "/images/results/veneers-ba.jpg",
+    beforeAfterLabel: "Smile Designing Preview",
   },
   {
-    slug: "surgical-extraction",
-    title: "Surgical Extraction",
-    shortTitle: "Extraction",
-    category: "Oral Surgery",
-    summary: "Careful wisdom tooth and damaged tooth removal.",
-    overview:
-      "Impacted wisdom teeth or non-restorable teeth are removed gently under thorough local numbing with clear recovery instructions.",
+    slug: "zirconia-crown-and-bridges",
+    title: "Zirconia Crown & Bridges",
+    shortTitle: "Zirconia Crowns",
+    group: "Restorative & Implants",
+    summary: "Strong, metal-free tooth caps matched to your shade.",
+    explanation:
+      "Zirconia crowns and bridges are durable, tooth-coloured restorations designed to protect weakened or root-canal-treated teeth and close missing tooth gaps. Because they are metal-free, they blend smoothly with natural teeth without dark lines near the gums. Your dentist checks your bite and shade closely for a comfortable fit.",
+    image: "/images/ba-crowns.jpg",
+    beforeAfterImage: "/images/results/veneers-ba.jpg",
+    beforeAfterLabel: "Crown & Bridge Preview",
+  },
+  {
+    slug: "root-canal-treatment",
+    title: "Root Canal Treatment",
+    shortTitle: "Root Canal",
+    group: "Restorative & Implants",
+    summary: "Gentle care to save infected teeth and stop pain.",
+    explanation:
+      "When deep decay or a crack reaches the nerve inside a tooth, a root canal gently clears the affected tissue, cleans the inside, and seals it cleanly. Performed under thorough local numbing, the goal is to relieve discomfort while keeping your natural tooth. A protective crown may be advised afterward to strengthen chewing.",
     image: "/images/service-extraction.jpg",
-    idealFor: [
-      "Painful or impacted wisdom teeth",
-      "Fractured teeth below the gumline",
-      "Non-restorable damaged teeth",
-      "Pressure around back molars",
-    ],
-    steps: [
-      {
-        title: "X-Ray Plan",
-        description: "Map root position safely before starting.",
-      },
-      {
-        title: "Local Numbing",
-        description: "Full numbing for a calm, steady visit.",
-      },
-      {
-        title: "Careful Removal",
-        description: "Protecting surrounding gum and bone.",
-      },
-      {
-        title: "Aftercare",
-        description: "Simple diet and recovery guidance.",
-      },
-    ],
-    visitNote: "Recovery guidance is tailored to each extraction case.",
-    videoTitle: "Wisdom Tooth Removal Guide",
-    relatedSlugs: ["dental-implants", "root-canal-treatment", "crown-and-bridge"],
+    beforeAfterImage: "/images/results/rct-restore-ba.jpg",
+    beforeAfterLabel: "Tooth Restoration Preview",
+  },
+  {
+    slug: "teeth-whitening-scaling-and-polishing",
+    title: "Teeth Whitening Scaling & Polishing",
+    shortTitle: "Whitening & Cleaning",
+    group: "Cosmetic & Alignment",
+    summary: "Combined deep cleaning and brightening refresh.",
+    explanation:
+      "This popular combination first removes plaque, tartar, and rough surface buildup with gentle scaling and polishing, then follows with dentist-supervised teeth brightening. Clearing deposits beforehand helps whitening gel work evenly for a fresher, brighter smile. It is a great choice before special events or routine smile refreshes.",
+    image: "/images/service-whitening.jpg",
+    beforeAfterImage: "/images/results/whitening-ba.jpg",
+    beforeAfterLabel: "Whitening Transformation Preview",
+  },
+  {
+    slug: "aligners",
+    title: "Aligners",
+    shortTitle: "Clear Aligners",
+    group: "Cosmetic & Alignment",
+    summary: "Removable, nearly invisible trays to straighten teeth.",
+    explanation:
+      "Clear aligners are custom transparent trays that gradually shift crowded, spaced, or uneven teeth into better alignment. Because they are removable, you can eat comfortably and brush normally throughout treatment. After a quick exam and bite check, your dentist maps out whether aligners fit your alignment goals.",
+    image: "/images/service-orthodontics.jpg",
+    beforeAfterImage: "/images/results/aligners-ba.jpg",
+    beforeAfterLabel: "Clear Aligners Preview",
+  },
+  {
+    slug: "cavity-filling",
+    title: "Cavity Filling",
+    shortTitle: "Cavity Filling",
+    group: "Preventive & Surgery",
+    summary: "Tooth-coloured fillings to repair decay early.",
+    explanation:
+      "A cavity filling gently removes tooth decay and seals the cleaned space with a natural-looking composite material. Treating small cavities early stops discomfort and helps prevent deeper nerve issues down the road. Most simple fillings are completed smoothly in a single clinic visit.",
+    image: "/images/service-scaling.jpg",
+    beforeAfterImage: "/images/results/rct-restore-ba.jpg",
+    beforeAfterLabel: "Restoration Preview",
+  },
+  {
+    slug: "dental-jewellery",
+    title: "Dental Jewellery",
+    shortTitle: "Dental Jewellery",
+    group: "Cosmetic & Alignment",
+    summary: "Safe, non-invasive tooth gem accent for extra sparkle.",
+    explanation:
+      "Dental jewellery involves placing a tiny, smooth decorative gem onto the front surface of a tooth using safe dental bonding. The tooth enamel is not drilled or damaged, and the gem can be removed easily whenever you choose. It is a quick cosmetic touch performed cleanly in one short appointment.",
+    image: "/images/clinic-smile.jpg",
+    beforeAfterImage: "/images/results/whitening-ba.jpg",
+    beforeAfterLabel: "Cosmetic Smile Preview",
+  },
+  {
+    slug: "dentures",
+    title: "Dentures",
+    shortTitle: "Dentures",
+    group: "Restorative & Implants",
+    summary: "Custom removable dentures for comfortable daily chewing.",
+    explanation:
+      "Partial and complete dentures are custom-crafted to replace missing teeth, restore facial fullness, and make everyday eating and speaking easier. Modern materials feel lighter and look far more natural than older designs. Your dentist ensures careful measurements and adjustments for a comfortable everyday fit.",
+    image: "/images/ba-crowns.jpg",
+    beforeAfterImage: "/images/results/veneers-ba.jpg",
+    beforeAfterLabel: "Denture Smile Preview",
+  },
+  {
+    slug: "veneers",
+    title: "Veneers",
+    shortTitle: "Veneers",
+    group: "Cosmetic & Alignment",
+    summary: "Ultra-thin shells to refresh chipped or uneven teeth.",
+    explanation:
+      "Dental veneers are thin, custom tooth-coloured shells bonded to the front of visible teeth to mask chips, small gaps, worn edges, or stubborn stains. Planning focuses on natural proportions and translucency so your smile looks bright yet believable. Your dentist reviews enamel health first to suggest the most conservative option.",
+    image: "/images/service-veneers.jpg",
+    beforeAfterImage: "/images/results/veneers-ba.jpg",
+    beforeAfterLabel: "Veneers Transformation Preview",
+  },
+  {
+    slug: "ortho-treatment",
+    title: "Ortho Treatment",
+    shortTitle: "Ortho Treatment",
+    group: "Cosmetic & Alignment",
+    summary: "Braces and bite correction for teens and adults.",
+    explanation:
+      "Orthodontic treatment uses metal, ceramic, or clear aligner systems to straighten crowded teeth, close gaps, and balance bite pressure. Well-aligned teeth are easier to brush and keep healthy over a lifetime. Your dentist explains suitable appliance choices and expected visit rhythm at your consultation.",
+    image: "/images/service-orthodontics.jpg",
+    beforeAfterImage: "/images/results/aligners-ba.jpg",
+    beforeAfterLabel: "Alignment Transformation Preview",
+  },
+  {
+    slug: "tooth-extraction",
+    title: "Tooth Extraction",
+    shortTitle: "Tooth Extraction",
+    group: "Preventive & Surgery",
+    summary: "Gentle removal of severely damaged teeth.",
+    explanation:
+      "When a tooth is too broken, loose, or affected by decay to be saved safely, a gentle extraction protects surrounding teeth and gums from further trouble. Thorough local numbing keeps the appointment calm and steady. Before you leave, the clinic shares clear, simple instructions for smooth recovery.",
+    image: "/images/service-extraction.jpg",
+    beforeAfterImage: "/images/results/rct-restore-ba.jpg",
+    beforeAfterLabel: "Care Outcome Preview",
+  },
+  {
+    slug: "ultrasonic-scaling",
+    title: "Ultrasonic Scaling",
+    shortTitle: "Ultrasonic Scaling",
+    group: "Preventive & Surgery",
+    summary: "Comfortable tartar and plaque cleaning along the gums.",
+    explanation:
+      "Ultrasonic scaling uses gentle water spray and fine vibrations to loosen hardened tartar and stains that daily brushing cannot remove. It helps reduce gum bleeding, freshens breath, and keeps your gums healthier over time. Most routine sessions are quick, comfortable, and completed in a single visit.",
+    image: "/images/service-scaling.jpg",
+    beforeAfterImage: "/images/results/whitening-ba.jpg",
+    beforeAfterLabel: "Clean Smile Preview",
+  },
+  {
+    slug: "wisdom-tooth-removal",
+    title: "Wisdom Tooth Removal",
+    shortTitle: "Wisdom Tooth",
+    group: "Preventive & Surgery",
+    summary: "Planned care for painful or impacted back molars.",
+    explanation:
+      "Wisdom teeth that grow at an angle or stay trapped under the gums can cause soreness, swelling, or pressure on neighbouring teeth. After reviewing an X-ray, your dentist removes the tooth carefully under local anaesthesia. Simple written aftercare helps keep healing calm and comfortable.",
+    image: "/images/service-extraction.jpg",
+    beforeAfterImage: "/images/results/rct-restore-ba.jpg",
+    beforeAfterLabel: "Clinical Care Preview",
   },
 ];
+
+export const FEATURED_HOME_SERVICES = SERVICES.filter((s) =>
+  [
+    "root-canal-treatment",
+    "dental-implants",
+    "smile-designing",
+    "zirconia-crown-and-bridges",
+    "teeth-whitening-scaling-and-polishing",
+    "aligners",
+    "veneers",
+    "wisdom-tooth-removal",
+  ].includes(s.slug)
+);
 
 export function getServiceBySlug(slug: string): ServiceItem | undefined {
   return SERVICES.find((service) => service.slug === slug);
 }
 
-export function getRelatedServices(service: ServiceItem): ServiceItem[] {
-  return service.relatedSlugs
-    .map((slug) => SERVICES.find((item) => item.slug === slug))
-    .filter((item): item is ServiceItem => Boolean(item));
+export function getServicesByGroup(group: ServiceItem["group"]): ServiceItem[] {
+  return SERVICES.filter((service) => service.group === group);
 }
